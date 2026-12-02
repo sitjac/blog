@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/blog/images/logo.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/blog/images/logo.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/blog/images/logo.png">
+  <link rel="mask-icon" href="/blog/images/logo.png" color="#222">
+
+<link rel="stylesheet" href="/blog/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"sitjac.github.io","root":"/blog/","images":"/blog/images","scheme":"Muse","darkmode":false,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null,"show_result":true},"fold":{"enable":false,"height":500},"language":false,"highlight_theme":"normal"},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"prism":false,"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/blog/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/blog/js/config.js" defer></script>
+
+    <meta name="description" content="本文整理了当前大语言模型与智能体领域中最常用的核心术语，以便快速查阅和理解。 由于 LLM 发展迅速，新术语层出不穷，本手册会定期更新。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="生成式 AI 术语速查手册">
+<meta property="og:url" content="https://sitjac.github.io/blog/llm-terminology-handbook/index.html">
+<meta property="og:site_name" content="sitJac&#39;s Blog">
+<meta property="og:description" content="本文整理了当前大语言模型与智能体领域中最常用的核心术语，以便快速查阅和理解。 由于 LLM 发展迅速，新术语层出不穷，本手册会定期更新。">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-01-21T02:45:00.000Z">
+<meta property="article:modified_time" content="2026-12-01T13:20:51.485Z">
+<meta property="article:author" content="sitJac">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://sitjac.github.io/blog/llm-terminology-handbook/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://sitjac.github.io/blog/llm-terminology-handbook/","path":"llm-terminology-handbook/","title":"生成式 AI 术语速查手册"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>生成式 AI 术语速查手册 | sitJac's Blog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
+<script src="/blog/js/utils.js" defer></script><script src="/blog/js/motion.js" defer></script><script src="/blog/js/sidebar.js" defer></script><script src="/blog/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/blog/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+  <script src="/blog/js/third-party/fancybox.js" defer></script>
+
+
+
+  
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">false</script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.18.4/katex.min.css" integrity="sha256-GAwtd9Q019pR1mJcUKlk1P1v29ubyHlqCgFsMMSZMfs=" crossorigin="anonymous">
+  <script class="next-config" data-name="katex" type="application/json">{"copy_tex_js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.18.4/contrib/copy-tex.min.js","integrity":"sha256-xXHEm1IMuOkEAoczgoayF4Pjm0dmYLi1bZ4cA37q6v8="}}</script>
+  <script src="/blog/js/third-party/math/katex.js" defer></script>
+
+
+<script>
+(function () {
+  var theme = 'light';
+  try {
+    var saved = localStorage.getItem('blog-theme');
+    if (saved === 'light' || saved === 'dark') {
+      theme = saved;
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      theme = 'dark';
+    }
+  } catch (e) {}
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/blog/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="Search" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/blog/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">sitJac's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="Toggle navigation bar" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/blog/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-about"><a href="/blog/about/" rel="section"><i class="fa fa-user fa-fw"></i>About</a></li><li class="menu-item menu-item-photos"><a href="/blog/photos/" rel="section"><i class="fa fa-camera fa-fw"></i>Photos</a></li><li class="menu-item menu-item-categories"><a href="/blog/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a></li><li class="menu-item menu-item-bookmarks"><a href="/blog/bookmarks/" rel="section"><i class="fa fa-bookmark fa-fw"></i>Bookmarks</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Search
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="Searching..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80"><span class="nav-number">1.</span> <span class="nav-text">模型基础</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Transformer"><span class="nav-number">1.1.</span> <span class="nav-text">Transformer</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#GPT%EF%BC%88Generative-Pre-trained-Transformer%EF%BC%89"><span class="nav-number">1.2.</span> <span class="nav-text">GPT（Generative Pre-trained Transformer）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#BERT%EF%BC%88Bidirectional-Encoder-Representations-from-Transformers%EF%BC%89"><span class="nav-number">1.3.</span> <span class="nav-text">BERT（Bidirectional Encoder Representations from Transformers）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#LLM%EF%BC%88Large-Language-Model%EF%BC%8C%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%EF%BC%89"><span class="nav-number">1.4.</span> <span class="nav-text">LLM（Large Language Model，大语言模型）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Multimodal%EF%BC%88%E5%A4%9A%E6%A8%A1%E6%80%81%EF%BC%89"><span class="nav-number">1.5.</span> <span class="nav-text">Multimodal（多模态）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Hallucination%EF%BC%88%E5%B9%BB%E8%A7%89%EF%BC%89"><span class="nav-number">1.6.</span> <span class="nav-text">Hallucination（幻觉）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Token%EF%BC%88%E8%AF%8D%E5%85%83%EF%BC%89"><span class="nav-number">1.7.</span> <span class="nav-text">Token（词元）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Context-Window%EF%BC%88%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3%EF%BC%89"><span class="nav-number">1.8.</span> <span class="nav-text">Context Window（上下文窗口）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Parameters%EF%BC%88%E5%8F%82%E6%95%B0%EF%BC%89"><span class="nav-number">1.9.</span> <span class="nav-text">Parameters（参数）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Diffusion%EF%BC%88%E6%89%A9%E6%95%A3%E6%A8%A1%E5%9E%8B%EF%BC%89"><span class="nav-number">1.10.</span> <span class="nav-text">Diffusion（扩散模型）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#AIGC%EF%BC%88AI-Generated-Content%EF%BC%8C%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E7%94%9F%E6%88%90%E5%86%85%E5%AE%B9%EF%BC%89"><span class="nav-number">1.11.</span> <span class="nav-text">AIGC（AI Generated Content，人工智能生成内容）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%99%BA%E8%83%BD%E4%BD%93"><span class="nav-number">2.</span> <span class="nav-text">智能体</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Agent%EF%BC%88%E6%99%BA%E8%83%BD%E4%BD%93%EF%BC%89"><span class="nav-number">2.1.</span> <span class="nav-text">Agent（智能体）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#SubAgent%EF%BC%88%E5%AD%90%E6%99%BA%E8%83%BD%E4%BD%93%EF%BC%89"><span class="nav-number">2.2.</span> <span class="nav-text">SubAgent（子智能体）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Multi-Agent%EF%BC%88%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E7%B3%BB%E7%BB%9F%EF%BC%89"><span class="nav-number">2.3.</span> <span class="nav-text">Multi-Agent（多智能体系统）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Agentic%EF%BC%88%E6%99%BA%E8%83%BD%E4%BD%93%E5%8C%96%EF%BC%89"><span class="nav-number">2.4.</span> <span class="nav-text">Agentic（智能体化）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Orchestration%EF%BC%88%E7%BC%96%E6%8E%92%EF%BC%89"><span class="nav-number">2.5.</span> <span class="nav-text">Orchestration（编排）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Harness%EF%BC%88%E9%A9%BE%E9%A9%AD%E5%B7%A5%E7%A8%8B%EF%BC%89"><span class="nav-number">2.6.</span> <span class="nav-text">Harness（驾驭工程）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Human-in-the-Loop%EF%BC%88%E4%BA%BA%E6%9C%BA%E5%8D%8F%E4%BD%9C%E5%9B%9E%E8%B7%AF%EF%BC%89"><span class="nav-number">2.7.</span> <span class="nav-text">Human-in-the-Loop（人机协作回路）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#A2A%EF%BC%88Agent-to-Agent%EF%BC%8C%E6%99%BA%E8%83%BD%E4%BD%93%E9%97%B4%E9%80%9A%E4%BF%A1%EF%BC%89"><span class="nav-number">2.8.</span> <span class="nav-text">A2A（Agent-to-Agent，智能体间通信）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#ReACT%EF%BC%88Reasoning-and-Acting%EF%BC%8C%E6%8E%A8%E7%90%86%E4%B8%8E%E8%A1%8C%E5%8A%A8%EF%BC%89"><span class="nav-number">2.9.</span> <span class="nav-text">ReACT（Reasoning and Acting，推理与行动）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%83%BD%E5%8A%9B%E5%B7%A5%E5%85%B7"><span class="nav-number">3.</span> <span class="nav-text">能力工具</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Skills%EF%BC%88%E6%8A%80%E8%83%BD%EF%BC%89"><span class="nav-number">3.1.</span> <span class="nav-text">Skills（技能）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Function-Calling%EF%BC%88%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8%EF%BC%89"><span class="nav-number">3.2.</span> <span class="nav-text">Function Calling（工具调用）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#MCP%EF%BC%88Model-Context-Protocol%EF%BC%8C%E6%A8%A1%E5%9E%8B%E4%B8%8A%E4%B8%8B%E6%96%87%E5%8D%8F%E8%AE%AE%EF%BC%89"><span class="nav-number">3.3.</span> <span class="nav-text">MCP（Model Context Protocol，模型上下文协议）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#RAG%EF%BC%88Retrieval-Augmented-Generation%EF%BC%8C%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BA%E7%94%9F%E6%88%90%EF%BC%89"><span class="nav-number">3.4.</span> <span class="nav-text">RAG（Retrieval-Augmented Generation，检索增强生成）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Embedding%EF%BC%88%E5%90%91%E9%87%8F%E5%B5%8C%E5%85%A5%EF%BC%89"><span class="nav-number">3.5.</span> <span class="nav-text">Embedding（向量嵌入）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Cosine-Similarity%EF%BC%88%E4%BD%99%E5%BC%A6%E7%9B%B8%E4%BC%BC%E5%BA%A6%EF%BC%89"><span class="nav-number">3.6.</span> <span class="nav-text">Cosine Similarity（余弦相似度）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%94%A8%E6%88%B7%E4%BA%A4%E4%BA%92"><span class="nav-number">4.</span> <span class="nav-text">用户交互</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Slash-Command%EF%BC%88%E6%96%9C%E6%9D%A0%E5%91%BD%E4%BB%A4%EF%BC%89"><span class="nav-number">4.1.</span> <span class="nav-text">Slash Command（斜杠命令）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Prompt%EF%BC%88%E6%8F%90%E7%A4%BA%E8%AF%8D%EF%BC%89"><span class="nav-number">4.2.</span> <span class="nav-text">Prompt（提示词）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#User-Prompt%EF%BC%88%E7%94%A8%E6%88%B7%E6%8F%90%E7%A4%BA%E8%AF%8D%EF%BC%89"><span class="nav-number">4.3.</span> <span class="nav-text">User Prompt（用户提示词）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#System-Prompt%EF%BC%88%E7%B3%BB%E7%BB%9F%E6%8F%90%E7%A4%BA%E8%AF%8D%EF%BC%89"><span class="nav-number">4.4.</span> <span class="nav-text">System Prompt（系统提示词）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Prompt-Engineering%EF%BC%88%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%B7%A5%E7%A8%8B%EF%BC%89"><span class="nav-number">4.5.</span> <span class="nav-text">Prompt Engineering（提示词工程）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B7%A5%E7%A8%8B%E7%9B%B8%E5%85%B3"><span class="nav-number">5.</span> <span class="nav-text">工程相关</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#HOOK%EF%BC%88%E9%92%A9%E5%AD%90%EF%BC%89"><span class="nav-number">5.1.</span> <span class="nav-text">HOOK（钩子）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Memory%EF%BC%88%E8%AE%B0%E5%BF%86%E6%9C%BA%E5%88%B6%EF%BC%89"><span class="nav-number">5.2.</span> <span class="nav-text">Memory（记忆机制）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Streaming%EF%BC%88%E6%B5%81%E5%BC%8F%E8%BE%93%E5%87%BA%EF%BC%89"><span class="nav-number">5.3.</span> <span class="nav-text">Streaming（流式输出）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Temperature%EF%BC%88%E6%B8%A9%E5%BA%A6%EF%BC%89"><span class="nav-number">5.4.</span> <span class="nav-text">Temperature（温度）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#TOP-P%EF%BC%88%E6%A0%B8%E9%87%87%E6%A0%B7%EF%BC%89"><span class="nav-number">5.5.</span> <span class="nav-text">TOP-P（核采样）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Few-shot%EF%BC%88%E5%B0%91%E6%A0%B7%E6%9C%AC%E5%AD%A6%E4%B9%A0%EF%BC%89"><span class="nav-number">5.6.</span> <span class="nav-text">Few-shot（少样本学习）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Zero-shot%EF%BC%88%E9%9B%B6%E6%A0%B7%E6%9C%AC%E5%AD%A6%E4%B9%A0%EF%BC%89"><span class="nav-number">5.7.</span> <span class="nav-text">Zero-shot（零样本学习）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#CoT%EF%BC%88Chain-of-Thought%EF%BC%8C%E6%80%9D%E7%BB%B4%E9%93%BE%EF%BC%89"><span class="nav-number">5.8.</span> <span class="nav-text">CoT（Chain of Thought，思维链）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#ToT%EF%BC%88Tree-of-Thought%EF%BC%8C%E6%80%9D%E7%BB%B4%E6%A0%91%EF%BC%89"><span class="nav-number">5.9.</span> <span class="nav-text">ToT（Tree of Thought，思维树）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Role-Playing%EF%BC%88%E8%A7%92%E8%89%B2%E8%AE%BE%E5%AE%9A%EF%BC%89"><span class="nav-number">5.10.</span> <span class="nav-text">Role Playing（角色设定）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Structured-Output%EF%BC%88%E7%BB%93%E6%9E%84%E5%8C%96%E8%BE%93%E5%87%BA%EF%BC%89"><span class="nav-number">5.11.</span> <span class="nav-text">Structured Output（结构化输出）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%AE%AD%E7%BB%83%E4%BC%98%E5%8C%96"><span class="nav-number">6.</span> <span class="nav-text">训练优化</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Pre-training%EF%BC%88%E9%A2%84%E8%AE%AD%E7%BB%83%EF%BC%89"><span class="nav-number">6.1.</span> <span class="nav-text">Pre-training（预训练）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#SFT%EF%BC%88Supervised-Fine-Tuning%EF%BC%8C%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83%EF%BC%89"><span class="nav-number">6.2.</span> <span class="nav-text">SFT（Supervised Fine-Tuning，监督微调）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Fine-tuning%EF%BC%88%E5%BE%AE%E8%B0%83%EF%BC%89"><span class="nav-number">6.3.</span> <span class="nav-text">Fine-tuning（微调）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#LoRA%EF%BC%88Low-Rank-Adaptation%EF%BC%8C%E4%BD%8E%E7%A7%A9%E9%80%82%E5%BA%94%EF%BC%89"><span class="nav-number">6.4.</span> <span class="nav-text">LoRA（Low-Rank Adaptation，低秩适应）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#RLHF%EF%BC%88Reinforcement-Learning-from-Human-Feedback%EF%BC%8C%E4%BA%BA%E7%B1%BB%E5%8F%8D%E9%A6%88%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%EF%BC%89"><span class="nav-number">6.5.</span> <span class="nav-text">RLHF（Reinforcement Learning from Human Feedback，人类反馈强化学习）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#DPO%EF%BC%88Direct-Preference-Optimization%EF%BC%8C%E7%9B%B4%E6%8E%A5%E5%81%8F%E5%A5%BD%E4%BC%98%E5%8C%96%EF%BC%89"><span class="nav-number">6.6.</span> <span class="nav-text">DPO（Direct Preference Optimization，直接偏好优化）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Distillation%EF%BC%88%E7%9F%A5%E8%AF%86%E8%92%B8%E9%A6%8F%EF%BC%89"><span class="nav-number">6.7.</span> <span class="nav-text">Distillation（知识蒸馏）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#MoE%EF%BC%88Mixture-of-Experts%EF%BC%8C%E6%B7%B7%E5%90%88%E4%B8%93%E5%AE%B6%E6%A8%A1%E5%9E%8B%EF%BC%89"><span class="nav-number">6.8.</span> <span class="nav-text">MoE（Mixture of Experts，混合专家模型）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8E%A8%E7%90%86%E9%83%A8%E7%BD%B2"><span class="nav-number">7.</span> <span class="nav-text">推理部署</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Operator%EF%BC%88%E7%AE%97%E5%AD%90%EF%BC%89"><span class="nav-number">7.1.</span> <span class="nav-text">Operator（算子）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Operator-Fusion%EF%BC%88%E7%AE%97%E5%AD%90%E8%9E%8D%E5%90%88%EF%BC%89"><span class="nav-number">7.2.</span> <span class="nav-text">Operator Fusion（算子融合）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Quantization%EF%BC%88%E9%87%8F%E5%8C%96%EF%BC%89"><span class="nav-number">7.3.</span> <span class="nav-text">Quantization（量化）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#PTQ%EF%BC%88Post-Training-Quantization%EF%BC%8C%E8%AE%AD%E7%BB%83%E5%90%8E%E9%87%8F%E5%8C%96%EF%BC%89"><span class="nav-number">7.4.</span> <span class="nav-text">PTQ（Post-Training Quantization，训练后量化）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QAT%EF%BC%88Quantization-Aware-Training%EF%BC%8C%E9%87%8F%E5%8C%96%E6%84%9F%E7%9F%A5%E8%AE%AD%E7%BB%83%EF%BC%89"><span class="nav-number">7.5.</span> <span class="nav-text">QAT（Quantization-Aware Training，量化感知训练）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#KV-Cache%EF%BC%88%E9%94%AE%E5%80%BC%E7%BC%93%E5%AD%98%EF%BC%89"><span class="nav-number">7.6.</span> <span class="nav-text">KV Cache（键值缓存）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#vLLM"><span class="nav-number">7.7.</span> <span class="nav-text">vLLM</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Batching%EF%BC%88%E6%89%B9%E5%A4%84%E7%90%86%EF%BC%89"><span class="nav-number">7.8.</span> <span class="nav-text">Batching（批处理）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Latency%EF%BC%88%E5%BB%B6%E8%BF%9F%EF%BC%89"><span class="nav-number">7.9.</span> <span class="nav-text">Latency（延迟）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Throughput%EF%BC%88%E5%90%9E%E5%90%90%EF%BC%89"><span class="nav-number">7.10.</span> <span class="nav-text">Throughput（吞吐）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#GGUF"><span class="nav-number">7.11.</span> <span class="nav-text">GGUF</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#ONNX%EF%BC%88Open-Neural-Network-Exchange%EF%BC%8C%E5%BC%80%E6%94%BE%E7%9A%84%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E6%A8%A1%E5%9E%8B%E4%BA%A4%E6%8D%A2%E6%A0%BC%E5%BC%8F%EF%BC%89"><span class="nav-number">7.12.</span> <span class="nav-text">ONNX（Open Neural Network Exchange，开放的神经网络模型交换格式）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Edge-Deployment%EF%BC%88%E8%BE%B9%E7%BC%98%E9%83%A8%E7%BD%B2%EF%BC%89"><span class="nav-number">7.13.</span> <span class="nav-text">Edge Deployment（边缘部署）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%82%E8%80%83%E6%96%87%E6%A1%A3"><span class="nav-number">8.</span> <span class="nav-text">参考文档</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">sitJac</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/blog/archives/">
+          <span class="site-state-item-count">43</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/blog/categories/">
+        <span class="site-state-item-count">12</span>
+        <span class="site-state-item-name">categories</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
+    <link itemprop="mainEntityOfPage" href="https://sitjac.github.io/blog/llm-terminology-handbook/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/blog/images/avatar.gif">
+      <meta itemprop="name" content="sitJac">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="sitJac's Blog">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="生成式 AI 术语速查手册 | sitJac's Blog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          生成式 AI 术语速查手册
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+
+      <time title="Created: 2026-01-21 10:45:00" itemprop="dateCreated datePublished" datetime="2026-01-21T10:45:00+08:00">2026-01-21</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">In</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/blog/categories/LLM/" itemprop="url" rel="index"><span itemprop="name">LLM</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><div class="note info">
+<ul>
+<li>本文整理了当前大语言模型与智能体领域中最常用的核心术语，以便快速查阅和理解。</li>
+<li>由于 LLM 发展迅速，新术语层出不穷，本手册会定期更新。</li>
+</ul>
+</div>
+<span id="more"></span>
+<h2 id="模型基础">模型基础</h2>
+<h3 id="Transformer">Transformer</h3>
+<ul>
+<li><strong>定义</strong>：2017 年由 Google 在论文《Attention Is All You Need》中提出的神经网络架构，核心是自注意力机制，能并行处理序列中所有位置的信息，彻底取代了此前主导的 RNN/LSTM 架构，成为当前几乎所有大语言模型的基础骨架。</li>
+<li><strong>解释</strong>：Transformer 之前的模型像&quot;逐字阅读&quot;——必须按顺序一个词一个词地处理，效率低且容易遗忘前文。Transformer 则&quot;一目十行&quot;——自注意力机制让模型同时看到整句话中每个词与其他所有词的关系，既能并行加速训练，又能捕捉长距离依赖。</li>
+</ul>
+<h3 id="GPT（Generative-Pre-trained-Transformer）">GPT（Generative Pre-trained Transformer）</h3>
+<ul>
+<li><strong>定义</strong>：OpenAI 提出的基于 Transformer 解码器的单向自回归预训练语言模型系列。通过&quot;给定上文预测下一个词&quot;的方式进行预训练，再经指令微调与人类反馈对齐，具备强大的文本生成与对话能力。</li>
+<li><strong>解释</strong>：GPT 就像&quot;接龙写作&quot;——你给它开头，它根据前面的内容逐字往后写，每次只预测下一个最可能的词。这种单向生成方式天然擅长开放式创作、对话和代码生成，是当前大语言模型应用最广泛的技术路线。</li>
+</ul>
+<h3 id="BERT（Bidirectional-Encoder-Representations-from-Transformers）">BERT（Bidirectional Encoder Representations from Transformers）</h3>
+<ul>
+<li><strong>定义</strong>：Google 于 2018 年提出的基于 Transformer 编码器的双向预训练语言模型。与 GPT 的单向生成方式不同，BERT 通过掩码语言模型同时利用左右两侧的上下文信息，在自然语言理解任务上取得了突破性进展。</li>
+<li><strong>解释</strong>：BERT 就像&quot;完形填空&quot;——把句子中的某个词遮住，让它同时看左边和右边的所有词来猜被遮住的词是什么。这种双向理解能力让 BERT 特别擅长&quot;读懂&quot;而非&quot;续写&quot;，是搜索排序、语义匹配、文本分类等理解型任务的经典方案。</li>
+</ul>
+<h3 id="LLM（Large-Language-Model，大语言模型）">LLM（Large Language Model，大语言模型）</h3>
+<ul>
+<li><strong>定义</strong>：基于 Transformer 架构、在海量文本语料上预训练得到的大规模神经网络，具备自然语言的理解与生成能力。ChatGPT、Claude、Gemini 等聊天机器人的底层核心功能源于此。</li>
+<li><strong>解释</strong>：可以把 LLM 理解为 AI 应用的&quot;发动机&quot;——它不是某一辆具体的车，而是驱动整辆车运转的核心动力部件。</li>
+</ul>
+<h3 id="Multimodal（多模态）">Multimodal（多模态）</h3>
+<ul>
+<li><strong>定义</strong>：能够同时感知和处理多种信息类型（文本、图片、语音、视频等）的 AI 能力，区别于仅处理文字的纯语言模型。</li>
+<li><strong>解释</strong>：单模态 AI 只能处理文字，多模态 AI 则像一个五官健全的人——你拍一张菜单照片发过去，它能直接看图并回答图中有没有某种物品。</li>
+</ul>
+<h3 id="Hallucination（幻觉）">Hallucination（幻觉）</h3>
+<ul>
+<li><strong>定义</strong>：模型生成看似合理但实际不准确、凭空捏造甚至完全错误的信息的现象。根源在于模型基于统计概率生成文本，而非真正理解事实。</li>
+<li><strong>解释</strong>：幻觉就是 AI 在&quot;一本正经地胡说八道&quot;——它会非常自信地编造不存在的论文引用、虚构的历史事件。RAG、Grounding 等技术的核心目标之一就是压制幻觉。</li>
+</ul>
+<h3 id="Token（词元）">Token（词元）</h3>
+<ul>
+<li><strong>定义</strong>：语言模型处理和生成文本的最小单位。一个 Token 大致对应英文 3~4 个字符或中文 1~2 个汉字，模型的计费和上下文长度均以 Token 计量。</li>
+<li><strong>解释</strong>：Token 是 AI 世界输入输出基本<strong>文字块</strong>——无论多复杂的文本，AI 都是把它拆成一块块 Token 来理解和拼接的，<a target="_blank" rel="noopener" href="https://platform.openai.com/tokenizer">这个网站</a>可以查看一段话有多少 Token。</li>
+</ul>
+<h3 id="Context-Window（上下文窗口）">Context Window（上下文窗口）</h3>
+<ul>
+<li><strong>定义</strong>：AI 模型在单次交互中能同时&quot;看到&quot;和处理的最大 Token 数量，超出窗口的内容模型无法感知。涵盖了用户输入的提示词（包含历史对话、系统设定、参考文档）以及模型生成输出（Response）的总和。</li>
+<li><strong>解释</strong>：上下文窗口决定了模型能&quot;记住&quot;多少对话历史或文档内容，主流模型的窗口从 8K 扩展到 128K、1M 甚至更长。可输入字符数 = (总 Token 上限 - 预留空间) ÷ 单字符平均 Token 消耗系数，128K 的上下文窗口，理论上大约能容纳 10 万左右的汉字。</li>
+<li><strong>拓展</strong>：
+<ul>
+<li><a target="_blank" rel="noopener" href="https://openreplay.com/zh/tools/context-window-checker/">上下文窗口检测器</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="Parameters（参数）">Parameters（参数）</h3>
+<ul>
+<li><strong>定义</strong>：神经网络中通过训练学习得到的数值权重，决定模型如何将输入数据映射并转化为最终的输出。</li>
+<li><strong>解释</strong>：参数规模是衡量模型能力的重要指标之一，常以 B（十亿）为单位，如 7B、70B、405B。一般而言参数越多模型容量越大，但训练数据质量、架构设计同样关键，小参数模型经过高质量训练也可超越大模型。</li>
+<li><strong>拓展</strong>：
+<ul>
+<li><a target="_blank" rel="noopener" href="https://yeasy.gitbook.io/llm_internals/di-si-bu-fen-mo-xing-yu-qian-yan-pian/appendix/a3_model_reference">主流模型参数速查表</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/Hoper-J/AI-Guide-and-Demos-zh_CN/blob/master/Guide/07.%20%E6%8E%A2%E7%A9%B6%E6%A8%A1%E5%9E%8B%E5%8F%82%E6%95%B0%E4%B8%8E%E6%98%BE%E5%AD%98%E7%9A%84%E5%85%B3%E7%B3%BB%E4%BB%A5%E5%8F%8A%E4%B8%8D%E5%90%8C%E7%B2%BE%E5%BA%A6%E9%80%A0%E6%88%90%E7%9A%84%E5%BD%B1%E5%93%8D.md">模型参数与显存关系指南</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="Diffusion（扩散模型）">Diffusion（扩散模型）</h3>
+<ul>
+<li><strong>定义</strong>：一类通过&quot;逐步加噪再逐步去噪&quot;来生成数据的生成模型。训练时学习如何将随机噪声一步步还原为清晰图像，推理时从纯噪声出发迭代去噪，最终产出高质量生成结果。</li>
+<li><strong>解释</strong>：扩散模型就像&quot;修复一张被雪花噪点覆盖的照片&quot;——先学会把一张清晰照片逐步撒上噪点直到完全模糊（加噪过程），再反过来学会从一团噪点中一步步擦除杂质、还原出清晰画面（去噪过程）。Stable Diffusion、DALL·E 3、Midjourney 等图像生成工具的核心技术即基于此。</li>
+</ul>
+<h3 id="AIGC（AI-Generated-Content，人工智能生成内容）">AIGC（AI Generated Content，人工智能生成内容）</h3>
+<ul>
+<li><strong>定义</strong>：泛指由 AI 模型自主生成的所有类型内容，包括文本、图像、音频、视频、代码等。</li>
+<li><strong>解释</strong>：PGC（专业生产内容）和 UGC（用户生产内容）依赖人类创意与体力，而 AI 逐渐从辅助工具走向独立或协作创作者，由此产生的内容为 AIGC。</li>
+</ul>
+<hr>
+<h2 id="智能体">智能体</h2>
+<h3 id="Agent（智能体）">Agent（智能体）</h3>
+<ul>
+<li><strong>定义</strong>：以大模型为决策核心，具备自主感知环境、执行动作并完成复杂任务的 AI 系统。它不仅能对话，还能调用工具自动完成特定目标。一个完整的 Agent 通常由以下要素构成：</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>组成要素</th>
+<th>作用说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LLM</td>
+<td>推理大脑，负责理解意图、规划步骤、生成输出</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>短期记忆（上下文窗口）+ 长期记忆（向量数据库检索）</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td>Agent 可调用的外部能力，如搜索、代码执行、数据库查询</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>工具的标准化接入协议，统一定义工具描述、调用方式和权限边界</td>
+</tr>
+<tr>
+<td>Skills</td>
+<td>结构化行为指南，告诉 Agent &quot;在特定场景下应该怎么做&quot;</td>
+</tr>
+<tr>
+<td>RAG</td>
+<td>知识检索增强，在推理前注入领域知识，弥补训练数据盲区</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>当前任务的工作状态，驱动多步骤执行的&quot;中间记忆&quot;</td>
+</tr>
+<tr>
+<td>A2A</td>
+<td>Agent 之间的通信标准，用于跨系统发现能力和委托任务</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>解释</strong>：Agent 就像一个能独立干活的员工——你说&quot;帮我策划三亚旅行并订票&quot;，它能自己查攻略、比价、下单，不需要你一步步给他输入信息就能独立完成任务。</li>
+</ul>
+<h3 id="SubAgent（子智能体）">SubAgent（子智能体）</h3>
+<ul>
+<li><strong>定义</strong>：在复杂任务中，由主 Agent 派生或调用的、专门负责某个子任务的轻量级智能体。</li>
+<li><strong>解释</strong>：主 Agent 是项目经理，SubAgent 是具体的执行员工，主 Agent 分配具体工作给他们，他们完成具体工作后向主 Agent 汇报结果。</li>
+</ul>
+<h3 id="Multi-Agent（多智能体系统）">Multi-Agent（多智能体系统）</h3>
+<ul>
+<li><strong>定义</strong>：由多个具有不同角色设定的 Agent 组成的系统，它们通过交流、协作甚至竞争来完成复杂任务。</li>
+<li><strong>解释</strong>：就像一个项目团队——&quot;产品经理 Agent&quot;提需求、&quot;程序员 Agent&quot;写代码、&quot;测试 Agent&quot;找 Bug，大家在同一个群里协同工作。</li>
+</ul>
+<h3 id="Agentic（智能体化）">Agentic（智能体化）</h3>
+<ul>
+<li><strong>定义</strong>：系统或工作流具备自主性、目标驱动、主动规划和持续协作的能力，强调 AI 从被动&quot;问答&quot;向主动&quot;行动&quot;的范式转变。</li>
+<li><strong>解释</strong>：普通 AI 像收银员，只负责回答你的问题；Agentic AI 则像店长，主动帮你安排进货、排班、处理投诉，全程不用你操心。</li>
+</ul>
+<h3 id="Orchestration（编排）">Orchestration（编排）</h3>
+<ul>
+<li><strong>定义</strong>：协调多个 Agent、工具或处理步骤按特定逻辑（顺序、并行、条件分支）自动执行的能力，是 Multi-Agent 系统和复杂 Workflow 的核心控制机制。</li>
+<li><strong>解释</strong>：与完全自主的 Agent 不同，编排式工作流的控制流由开发者显式定义，模型只负责节点内的智能决策，因而更可控、更易测试。LangGraph、Dify、Coze 等平台均以此为核心范式。可以类比成乐队指挥，多个 Agent 就像乐手各司其职，指挥决定谁先演奏、谁同时演奏、出错了怎么应对，保证整体协调一致。</li>
+</ul>
+<h3 id="Harness（驾驭工程）">Harness（驾驭工程）</h3>
+<ul>
+<li><strong>定义</strong>：AI 模型权重之外、用于驱动和约束 AI 稳定运行的整套系统软件基础设施与控制层。</li>
+<li><strong>解释</strong>：Harness 类似于飞机的机身与操作系统——发动机（大模型）提供纯粹的动力/推理能力，而 Harness 负责供油、仪表盘、自动驾驶仪和安全气囊，让这个发动机不散架、能平稳运转。</li>
+</ul>
+<h3 id="Human-in-the-Loop（人机协作回路）">Human-in-the-Loop（人机协作回路）</h3>
+<ul>
+<li><strong>定义</strong>：在 AI 自动化流程的关键节点引入人工审核、确认或干预的设计模式，确保高风险决策经过人类把关。</li>
+<li><strong>解释</strong>：AI 先起草，人再签字——AI 写好合同草案后暂停，等法务审核确认再发出。在金融、医疗、法律等高风险场景中尤为重要。</li>
+</ul>
+<h3 id="A2A（Agent-to-Agent，智能体间通信）">A2A（Agent-to-Agent，智能体间通信）</h3>
+<ul>
+<li><strong>定义</strong>：Agent 之间的标准化通信协议，用于跨系统的能力发现和任务委托。</li>
+<li><strong>解释</strong>：Agent 之间的对讲机——不同系统里的 Agent 通过统一的&quot;频道&quot;互相发现对方能做什么，并协调分工，由 <a target="_blank" rel="noopener" href="https://github.com/a2aproject">Google</a> 发起。</li>
+</ul>
+<h3 id="ReACT（Reasoning-and-Acting，推理与行动）">ReACT（Reasoning and Acting，推理与行动）</h3>
+<ul>
+<li><strong>定义</strong>：一种 Agent 框架，让 AI 交替进行&quot;思考&quot;和&quot;行动&quot;——先想清楚要做什么，执行工具调用后根据结果继续思考下一步，形成循环完成复杂任务。</li>
+<li><strong>解释</strong>：ReAct 的运行逻辑模仿了人类<code>思考 -&gt; 做事 -&gt; 看结果 -&gt; 调整计划</code>的认知过程，让 AI 能够在复杂环境中逐步推理。</li>
+</ul>
+<hr>
+<h2 id="能力工具">能力工具</h2>
+<h3 id="Skills（技能）">Skills（技能）</h3>
+<ul>
+<li><strong>定义</strong>：以 Markdown 文件形式定义的、面向特定任务类型的行为指引与工作流模板。当 Agent 识别出当前任务与某个 Skill 匹配时，会主动加载并按其定义的流程执行。</li>
+<li><strong>解释</strong>：Skills 就是新人拿到的 SOP 标准操作手册——是提前写好标准流程，它指导厨师&quot;先切菜，再热油，最后炒制&quot;，通过编排一系列动作来完成特定的烹饪任务。</li>
+</ul>
+<h3 id="Function-Calling（工具调用）">Function Calling（工具调用）</h3>
+<ul>
+<li><strong>定义</strong>：允许 LLM 在生成回答时，识别出需要调用外部工具（搜索引擎、数据库、API 等）的时机，生成结构化调用指令，并将返回结果整合进最终回答。</li>
+<li><strong>解释</strong>：LLM 本身无法访问实时数据或执行动作，工具调用补上了这一短板，模型输出结构化的调用请求，由运行时执行后将结果回传模型继续推理。它是 Agent 与现实世界交互的基础。</li>
+</ul>
+<h3 id="MCP（Model-Context-Protocol，模型上下文协议）">MCP（Model Context Protocol，模型上下文协议）</h3>
+<ul>
+<li><strong>定义</strong>：Anthropic 于 2024 年提出的开放协议，旨在标准化 AI 模型连接外部数据源、本地文件和工具的方式。</li>
+<li><strong>解释</strong>：MCP 采用客户端-服务器架构，工具与数据提供方实现 MCP Server，模型应用作为 MCP Client 按统一协议发现与调用能力，避免为每对&quot;应用×工具&quot;重复造轮子。它已被 OpenAI、Google 及众多开发工具采纳，正成为 Agent 生态的通用接口标准。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">特性</th>
+<th style="text-align:left">Skills</th>
+<th style="text-align:left">Function Calling</th>
+<th style="text-align:left">MCP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>核心定位</strong></td>
+<td style="text-align:left"><strong>流程编排与知识注入</strong></td>
+<td style="text-align:left"><strong>原子能力执行</strong></td>
+<td style="text-align:left"><strong>标准化连接协议</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>它解决什么？</strong></td>
+<td style="text-align:left">&quot;我该按什么步骤做这件事？&quot;</td>
+<td style="text-align:left">&quot;我现在需要执行什么动作？&quot;</td>
+<td style="text-align:left">&quot;我能连接哪些数据和工具？&quot;</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>定义方式</strong></td>
+<td style="text-align:left">Markdown (<code>SKILL.md</code>)</td>
+<td style="text-align:left">API Schema (JSON)</td>
+<td style="text-align:left">协议标准 (Server/Client)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>抽象层级</strong></td>
+<td style="text-align:left">高层 (High-level)</td>
+<td style="text-align:left">低层 (Low-level)</td>
+<td style="text-align:left">接口层 (Interface layer)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="RAG（Retrieval-Augmented-Generation，检索增强生成）">RAG（Retrieval-Augmented Generation，检索增强生成）</h3>
+<ul>
+<li><strong>定义</strong>：在让大模型回答问题之前，先从外部知识库中检索相关信息，再将这些信息注入模型上下文，让它基于检索结果生成回答。</li>
+<li><strong>解释</strong>：LLM 的&quot;记忆力&quot;有限且可能过时，RAG 让它在答题前先翻阅你给它的资料库，避免凭空编造，缓解幻觉与突破训练数据时效限制的主流方案。</li>
+</ul>
+<h3 id="Embedding（向量嵌入）">Embedding（向量嵌入）</h3>
+<ul>
+<li><strong>定义</strong>：将文字、图像等非结构化信息转化为高维数值向量的技术。语义相近的内容在向量空间中距离更近，使计算机能通过数学运算衡量语义相似度。</li>
+<li><strong>解释</strong>：Embedding 就是把信息翻译成坐标——&quot;苹果&quot;和&quot;梨&quot;的坐标很近，&quot;苹果&quot;和&quot;火箭&quot;的坐标很远。RAG 检索时正是通过比较向量&quot;距离&quot;来判断哪些文档最相关。主流嵌入模型包括 OpenAI text-embedding 系列、BGE、E5 等，选型直接影响检索质量。</li>
+</ul>
+<h3 id="Cosine-Similarity（余弦相似度）">Cosine Similarity（余弦相似度）</h3>
+<ul>
+<li><strong>定义</strong>：余弦相似度是通过计算两个向量夹角余弦值衡量其方向相似程度的度量。</li>
+<li><strong>解释</strong>：余弦相似度的值域为 [-1, 1]，值越接近 1 表示两个方向向量越相似。</li>
+<li><strong>公式</strong>：<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>cosine similarity</mtext><mo>=</mo><mfrac><mrow><mover accent="true"><mi>A</mi><mo>⃗</mo></mover><mo>⋅</mo><mover accent="true"><mi>B</mi><mo>⃗</mo></mover></mrow><mrow><mi mathvariant="normal">∥</mi><mover accent="true"><mi>A</mi><mo>⃗</mo></mover><mi mathvariant="normal">∥</mi><mi mathvariant="normal">∥</mi><mover accent="true"><mi>B</mi><mo>⃗</mo></mover><mi mathvariant="normal">∥</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>A</mi><mi>i</mi></msub><msub><mi>B</mi><mi>i</mi></msub></mrow><mrow><msqrt><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msubsup><mi>A</mi><mi>i</mi><mn>2</mn></msubsup></mrow></msqrt><msqrt><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msubsup><mi>B</mi><mi>i</mi><mn>2</mn></msubsup></mrow></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{cosine similarity} = \frac{\vec{A} \cdot \vec{B}}{\|\vec{A}\| \|\vec{B}\|} = \frac{\sum_{i=1}^{n} A_i B_i}{\sqrt{\sum_{i=1}^{n} A_i^2} \sqrt{\sum_{i=1}^{n} B_i^2}}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">cosine similarity</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.7497em;vertical-align:-1.1063em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6433em;"><span style="top:-2.1437em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">∥</span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9663em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">A</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0966em;"><span class="katex-overlay" style="height:0.714em;width:0.471em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.471em" height="0.714em" style="width:0.471em" viewBox="0 0 471 714" preserveAspectRatio="xMinYMin"><path d="M377 20c0-5.333 1.833-10 5.5-14S391 0 397 0c4.667 0 8.667 1.667 12 5
+3.333 2.667 6.667 9 10 19 6.667 24.667 20.333 43.667 41 57 7.333 4.667 11
+10.667 11 18 0 6-1 10-3 12s-6.667 5-14 9c-28.667 14.667-53.667 35.667-75 63
+-1.333 1.333-3.167 3.5-5.5 6.5s-4 4.833-5 5.5c-1 .667-2.5 1.333-4.5 2s-4.333 1
+-7 1c-4.667 0-9.167-1.833-13.5-5.5S337 184 337 178c0-12.667 15.667-32.333 47-59
+H213l-171-1c-8.667-6-13-12.333-13-19 0-4.667 4.333-11.333 13-20h359
+c-16-25.333-24-45-24-59z"/></svg></span></span></span></span></span></span></span><span class="mord">∥∥</span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9663em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1522em;"><span class="katex-overlay" style="height:0.714em;width:0.471em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.471em" height="0.714em" style="width:0.471em" viewBox="0 0 471 714" preserveAspectRatio="xMinYMin"><path d="M377 20c0-5.333 1.833-10 5.5-14S391 0 397 0c4.667 0 8.667 1.667 12 5
+3.333 2.667 6.667 9 10 19 6.667 24.667 20.333 43.667 41 57 7.333 4.667 11
+10.667 11 18 0 6-1 10-3 12s-6.667 5-14 9c-28.667 14.667-53.667 35.667-75 63
+-1.333 1.333-3.167 3.5-5.5 6.5s-4 4.833-5 5.5c-1 .667-2.5 1.333-4.5 2s-4.333 1
+-7 1c-4.667 0-9.167-1.833-13.5-5.5S337 184 337 178c0-12.667 15.667-32.333 47-59
+H213l-171-1c-8.667-6-13-12.333-13-19 0-4.667 4.333-11.333 13-20h359
+c-16-25.333-24-45-24-59z"/></svg></span></span></span></span></span></span></span><span class="mord">∥</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9663em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">A</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0966em;"><span class="katex-overlay" style="height:0.714em;width:0.471em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.471em" height="0.714em" style="width:0.471em" viewBox="0 0 471 714" preserveAspectRatio="xMinYMin"><path d="M377 20c0-5.333 1.833-10 5.5-14S391 0 397 0c4.667 0 8.667 1.667 12 5
+3.333 2.667 6.667 9 10 19 6.667 24.667 20.333 43.667 41 57 7.333 4.667 11
+10.667 11 18 0 6-1 10-3 12s-6.667 5-14 9c-28.667 14.667-53.667 35.667-75 63
+-1.333 1.333-3.167 3.5-5.5 6.5s-4 4.833-5 5.5c-1 .667-2.5 1.333-4.5 2s-4.333 1
+-7 1c-4.667 0-9.167-1.833-13.5-5.5S337 184 337 178c0-12.667 15.667-32.333 47-59
+H213l-171-1c-8.667-6-13-12.333-13-19 0-4.667 4.333-11.333 13-20h359
+c-16-25.333-24-45-24-59z"/></svg></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9663em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1522em;"><span class="katex-overlay" style="height:0.714em;width:0.471em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.471em" height="0.714em" style="width:0.471em" viewBox="0 0 471 714" preserveAspectRatio="xMinYMin"><path d="M377 20c0-5.333 1.833-10 5.5-14S391 0 397 0c4.667 0 8.667 1.667 12 5
+3.333 2.667 6.667 9 10 19 6.667 24.667 20.333 43.667 41 57 7.333 4.667 11
+10.667 11 18 0 6-1 10-3 12s-6.667 5-14 9c-28.667 14.667-53.667 35.667-75 63
+-1.333 1.333-3.167 3.5-5.5 6.5s-4 4.833-5 5.5c-1 .667-2.5 1.333-4.5 2s-4.333 1
+-7 1c-4.667 0-9.167-1.833-13.5-5.5S337 184 337 178c0-12.667 15.667-32.333 47-59
+H213l-171-1c-8.667-6-13-12.333-13-19 0-4.667 4.333-11.333 13-20h359
+c-16-25.333-24-45-24-59z"/></svg></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.1063em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.624em;vertical-align:-1.13em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.494em;"><span style="top:-2.1727em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9373em;"><span class="svg-align" style="top:-3.2em;"><span class="pstrut" style="height:3.2em;"></span><span class="mord" style="padding-left:1em;"><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8043em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7959em;"><span style="top:-2.4231em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.0448em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2769em;"><span></span></span></span></span></span></span></span></span><span style="top:-2.8973em;"><span class="pstrut" style="height:3.2em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.28em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.28em" viewBox="0 0 400000 1296" preserveAspectRatio="xMinYMin slice"><path d="M263,681c0.7,0,18,39.7,52,119
+c34,79.3,68.167,158.7,102.5,238c34.3,79.3,51.8,119.3,52.5,120
+c340,-704.7,510.7,-1060.3,512,-1067
+l0 -0
+c4.7,-7.3,11,-11,19,-11
+H40000v40H1012.3
+s-271.3,567,-271.3,567c-38.7,80.7,-84,175,-136,283c-52,108,-89.167,185.3,-111.5,232
+c-22.3,46.7,-33.8,70.3,-34.5,71c-4.7,4.7,-12.3,7,-23,7s-12,-1,-12,-1
+s-109,-253,-109,-253c-72.7,-168,-109.3,-252,-110,-252c-10.7,8,-22,16.7,-34,26
+c-22,17.3,-33.3,26,-34,26s-26,-26,-26,-26s76,-59,76,-59s76,-60,76,-60z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3027em;"><span></span></span></span></span></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9373em;"><span class="svg-align" style="top:-3.2em;"><span class="pstrut" style="height:3.2em;"></span><span class="mord" style="padding-left:1em;"><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8043em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7959em;"><span style="top:-2.4231em;margin-left:-0.0502em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.0448em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2769em;"><span></span></span></span></span></span></span></span></span><span style="top:-2.8973em;"><span class="pstrut" style="height:3.2em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.28em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.28em" viewBox="0 0 400000 1296" preserveAspectRatio="xMinYMin slice"><path d="M263,681c0.7,0,18,39.7,52,119
+c34,79.3,68.167,158.7,102.5,238c34.3,79.3,51.8,119.3,52.5,120
+c340,-704.7,510.7,-1060.3,512,-1067
+l0 -0
+c4.7,-7.3,11,-11,19,-11
+H40000v40H1012.3
+s-271.3,567,-271.3,567c-38.7,80.7,-84,175,-136,283c-52,108,-89.167,185.3,-111.5,232
+c-22.3,46.7,-33.8,70.3,-34.5,71c-4.7,4.7,-12.3,7,-23,7s-12,-1,-12,-1
+s-109,-253,-109,-253c-72.7,-168,-109.3,-252,-110,-252c-10.7,8,-22,16.7,-34,26
+c-22,17.3,-33.3,26,-34,26s-26,-26,-26,-26s76,-59,76,-59s76,-60,76,-60z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3027em;"><span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.6897em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8043em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0502em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.13em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
+</li>
+</ul>
+<hr>
+<h2 id="用户交互">用户交互</h2>
+<h3 id="Slash-Command（斜杠命令）">Slash Command（斜杠命令）</h3>
+<ul>
+<li><strong>定义</strong>：一种基于文本的快捷输入方式，用户输入 &quot;/&quot; 加特定关键词（如 <code>/skill</code>、<code>/model</code>）即可快速唤起 AI 的特定功能或切换模式。</li>
+<li><strong>解释</strong>：作为为一种&quot;命令式输入&quot;，用于让用户绕过冗长的自然语言解释，直接通过 &quot;/&quot; 加指令的方式快速调用内置会话控制、自定义工作流、Skills 或 MCP 工具等。</li>
+</ul>
+<h3 id="Prompt（提示词）">Prompt（提示词）</h3>
+<ul>
+<li><strong>定义</strong>：人类向 AI 模型输入的自然语言文本，用于指导模型输出特定内容或执行特定任务。</li>
+<li><strong>解释</strong>：Prompt 可以是一句简单提问，也可以是由角色设定、任务说明、示例与格式约束组成的复杂结构；</li>
+</ul>
+<h3 id="User-Prompt（用户提示词）">User Prompt（用户提示词）</h3>
+<ul>
+<li><strong>定义</strong>：对话中由用户实时输入的消息，代表用户的具体请求或指令，是 AI 当前轮次响应的直接依据。</li>
+<li><strong>解释</strong>：它随着用户的每一次提问而改变，是单次交互的驱动力，用于解决当下具体的、特定的需求，有任务导向性。</li>
+</ul>
+<h3 id="System-Prompt（系统提示词）">System Prompt（系统提示词）</h3>
+<ul>
+<li><strong>定义</strong>：在对话开始前由开发者预设的隐藏指令，用于规定 AI 的角色身份、行为边界、回答风格和任务目标。用户通常看不到，但它持续影响 AI 的每一个回答。</li>
+<li><strong>解释</strong>：在消息层级中优先级高于用户输入，用于定义助手的人格、输出格式、安全边界与业务规则。设计良好的 System Prompt 是企业级应用稳定输出的基础，也是提示注入攻击的主要目标。</li>
+</ul>
+<h3 id="Prompt-Engineering（提示词工程）">Prompt Engineering（提示词工程）</h3>
+<ul>
+<li><strong>定义</strong>：通过系统性地设计、优化和迭代输入给 AI 的提示词，以提升模型输出质量、准确性和可控性的方法论。</li>
+<li><strong>解释</strong>：它不改变模型权重，仅通过指令、示例、格式约束与上下文组织来激发模型能力，是成本最低的模型优化手段。常见技巧包括 Zero-shot、Few-shot、CoT、ToT、角色设定与结构化输出约束等。</li>
+</ul>
+<hr>
+<h2 id="工程相关">工程相关</h2>
+<h3 id="HOOK（钩子）">HOOK（钩子）</h3>
+<ul>
+<li><strong>定义</strong>：在 AI 处理流程（如接收输入、生成回答前后）中预设的拦截点，开发者可以在这些位置挂载自定义逻辑。</li>
+<li><strong>解释</strong>：如果把 Prompt 比作对 Agent 的&quot;软性建议和期望&quot;，那么 Hook 就是&quot;硬性约束的法律&quot;。它允许在拦截点插入自定义的脚本、代码、LLM 判定或 HTTP 请求，从而在不修改 Agent 核心源码的前提下，对其行为进行审查、修改、拦截或增强。</li>
+</ul>
+<h3 id="Memory（记忆机制）">Memory（记忆机制）</h3>
+<ul>
+<li><strong>定义</strong>：AI 系统保存、检索和利用历史对话信息的能力，分为短期记忆（当前对话上下文）和长期记忆（跨对话的实时记忆、用户画像与历史记录等）。</li>
+<li><strong>解释</strong>：本质上是为了解决 LLM 单次调用即失忆、上下文窗口有限、无法跨会话持久化的痛点而设计的一套信息存储、提取、演化和遗忘系统，可参考 <a target="_blank" rel="noopener" href="https://github.com/mem0ai/mem0">mem0</a> 的实现。</li>
+</ul>
+<h3 id="Streaming（流式输出）">Streaming（流式输出）</h3>
+<ul>
+<li><strong>定义</strong>：AI 模型边生成边向客户端推送内容的技术，用户能看到文字逐字出现，无需等待全部生成完毕。</li>
+<li><strong>解释</strong>：问 AI 一个问题，它不是思考 5 秒后一次性弹出 500 字，而是像有人在实时打字一样逐字呈现。主要由底层网络传输协议、大模型 Token 级流式以及Agent 框架调度机制三个层面共同实现。</li>
+</ul>
+<h3 id="Temperature（温度）">Temperature（温度）</h3>
+<ul>
+<li><strong>定义</strong>：控制 AI 输出随机性的参数。值越高（如 1.0~2.0），输出越多样、有创意但不稳定；值越低（如 0~0.3），输出越确定但缺乏变化。</li>
+<li><strong>解释</strong>：在大模型预测下一个 Token 或决策时，它会为词汇表中的每个选项计算一个概率分布。Temperature 通过缩放这些概率值来调整分布的形态。</li>
+</ul>
+<h3 id="TOP-P（核采样）">TOP-P（核采样）</h3>
+<ul>
+<li><strong>定义</strong>：另一种控制输出多样性的参数。模型每次生成下一个词时，只在累积概率达到 P 值（如 0.9）的候选词集合中随机选择，排除极低概率的&quot;奇怪词汇&quot;。</li>
+<li><strong>解释</strong>：LLM 输出下一个 Token 有成千上万种可能，TOP-P 就像规定&quot;只从可能性前 90% 的词里挑&quot;，与 Temperature 配合共同调节输出质量。</li>
+</ul>
+<h3 id="Few-shot（少样本学习）">Few-shot（少样本学习）</h3>
+<ul>
+<li><strong>定义</strong>：在 Prompt 中提供少量（通常 2~5 个）示例，让 AI 通过模式识别理解任务格式和期望输出风格，无需重新训练模型。</li>
+<li><strong>解释</strong>：<strong>举例子教学</strong>——想让 AI 按特定格式写东西，与其反复描述，不如直接给它看 2~3 个例子：&quot;就像这样写……现在轮到你了。&quot;</li>
+</ul>
+<h3 id="Zero-shot（零样本学习）">Zero-shot（零样本学习）</h3>
+<ul>
+<li><strong>定义</strong>：不提供任何示例，直接用自然语言描述任务，让 AI 依靠自身预训练知识完成。</li>
+<li><strong>解释</strong>：<strong>直接考试，不给例题</strong>——你直接说&quot;把这句话翻译成法语&quot;，AI 凭自己的知识储备完成。模型能力越强，Zero-shot 表现越好。</li>
+</ul>
+<h3 id="CoT（Chain-of-Thought，思维链）">CoT（Chain of Thought，思维链）</h3>
+<ul>
+<li><strong>定义</strong>：通过让 AI 逐步展示推理思考过程，引导 AI 在给出最终答案前先展示完整的中间推理过程的方法，能提高复杂推理任务准确性的技术。</li>
+<li><strong>解释</strong>：在提示中加入&quot;请一步不步思考&quot;能显著提升模型在逻辑推理任务上的表现，CoT 不仅能让最终答案更准确，还能让你看出 AI 是否真的&quot;理解了&quot;问题。该思想进一步演化为 o1/R1 类推理模型的长思维链训练范式。</li>
+</ul>
+<h3 id="ToT（Tree-of-Thought，思维树）">ToT（Tree of Thought，思维树）</h3>
+<ul>
+<li><strong>定义</strong>：CoT 的进阶版本，引导 AI 在思考过程中探索多个平行推理分支，对每条路径进行评估和回溯，最终选出最优解。</li>
+<li><strong>解释</strong>：可以理解成下围棋时的多步预判，CoT 是一条直线往下想，ToT 则像下棋高手同时考虑&quot;如果走这步……如果走那步……&quot;，在脑中构建多条候选路径并比较优劣。</li>
+</ul>
+<h3 id="Role-Playing（角色设定）">Role Playing（角色设定）</h3>
+<ul>
+<li><strong>定义</strong>：通过让 AI 扮演特定身份、角色或专家，以约束输出风格和专业程度的一种技巧。</li>
+<li><strong>解释</strong>：角色会激活模型训练中与该身份相关的知识与表达模式，从而提升垂直领域回答的专业性。角色设定常与 System Prompt 结合，构成应用层提示的基础骨架。</li>
+</ul>
+<h3 id="Structured-Output（结构化输出）">Structured Output（结构化输出）</h3>
+<ul>
+<li><strong>定义</strong>：通过预定义的格式（如 JSON、XML、Markdown 表格等）约束模型返回预定的结果。</li>
+<li><strong>解释</strong>：主流模型提供 JSON Mode 或 Function Calling 级别的格式保证，推理框架则通过约束解码（Constrained Decoding）强制输出合法语法。它是 LLM 接入程序化系统的关键能力，避免脆弱的文本解析。</li>
+</ul>
+<hr>
+<h2 id="训练优化">训练优化</h2>
+<h3 id="Pre-training（预训练）">Pre-training（预训练）</h3>
+<ul>
+<li><strong>定义</strong>：在海量通用文本数据（互联网、书籍等）上对大语言模型进行的初始大规模训练，模型在此阶段习得语言规律、世界知识和通用推理能力。</li>
+<li><strong>解释</strong>：模型在这个阶段相当于把互联网上几乎所有公开文字都读一遍，掌握语言、常识、各学科基础。耗资巨大（动辄数千万美元），通常由大型 AI 公司完成。</li>
+</ul>
+<h3 id="SFT（Supervised-Fine-Tuning，监督微调）">SFT（Supervised Fine-Tuning，监督微调）</h3>
+<ul>
+<li><strong>定义</strong>：使用人工标注的高质量&quot;输入-输出&quot;配对数据对预训练模型进行微调，是 RLHF 流程的第一步，也是最常用的基础微调方式。</li>
+<li><strong>解释</strong>：给 AI 一大本&quot;问题 + 标准答案&quot;的练习册，让它反复做题对照答案，逐渐学会按你期望的方式回答。</li>
+</ul>
+<h3 id="Fine-tuning（微调）">Fine-tuning（微调）</h3>
+<ul>
+<li><strong>定义</strong>：在预训练模型基础上，使用特定领域的小规模数据集继续训练，使模型在特定任务上表现更好，同时保留通用能力。</li>
+<li><strong>解释</strong>：预训练让 AI 成了&quot;全科生&quot;，微调就是入职后的&quot;专业培训&quot;：让医疗 AI 额外学 10 万份病历，让法律 AI 读遍判决书，这样它们就能在各自领域出师了。</li>
+</ul>
+<h3 id="LoRA（Low-Rank-Adaptation，低秩适应）">LoRA（Low-Rank Adaptation，低秩适应）</h3>
+<ul>
+<li><strong>定义</strong>：一种高效的参数微调方法。不修改原始模型的巨量参数，而是在关键层旁边并联一组小型矩阵（适配器），只训练这些小矩阵，以极低成本实现特定任务适配。</li>
+<li><strong>解释</strong>：《LoRA: Low-Rank Adaptation Of Large Language Models》论文中表明，使用 LoRA 缩减和重新训练的模型在各种基准任务中的表现均优于基础模型。无需进行完全微调，并且使用数量显著减少的可训练模型参数，即可提高模型性能。</li>
+</ul>
+<h3 id="RLHF（Reinforcement-Learning-from-Human-Feedback，人类反馈强化学习）">RLHF（Reinforcement Learning from Human Feedback，人类反馈强化学习）</h3>
+<ul>
+<li><strong>定义</strong>：通过收集人类对 AI 输出的排名和评分，训练一个&quot;奖励模型&quot;，再以此为信号用强化学习持续优化 AI 输出，使其更符合人类偏好。</li>
+<li><strong>解释</strong>：AI 产出两个答案，真人标注员选哪个更好，用这些评分训练 AI 的&quot;品味&quot;。ChatGPT、Claude 能说话&quot;像人&quot;，主要归功于这道工序。</li>
+</ul>
+<h3 id="DPO（Direct-Preference-Optimization，直接偏好优化）">DPO（Direct Preference Optimization，直接偏好优化）</h3>
+<ul>
+<li><strong>定义</strong>：RLHF 的简化替代方案。无需单独训练奖励模型，直接利用人类偏好数据（&quot;更好的答案&quot; vs &quot;更差的答案&quot;对）优化语言模型，流程更简单，效果相当。</li>
+<li><strong>解释</strong>：RLHF 是三步走（收集偏好 → 训练奖励模型 → 再训练语言模型），DPO 压缩成一步走，直接告诉模型&quot;这样回答更好，那样更差&quot;。</li>
+</ul>
+<h3 id="Distillation（知识蒸馏）">Distillation（知识蒸馏）</h3>
+<ul>
+<li><strong>定义</strong>：将大型高性能&quot;教师模型&quot;的知识迁移到小型轻量&quot;学生模型&quot;中，学生模型通过学习教师模型的输出分布（而非原始训练数据），实现以小博大。</li>
+<li><strong>解释</strong>：GPT-4 能力强但很贵，蒸馏就是让 GPT-4 大量做题并写出解题思路，再用这些思路训练小模型。小模型学会大模型的&quot;思维方式&quot;，以 1% 的成本实现 80% 的效果。</li>
+</ul>
+<h3 id="MoE（Mixture-of-Experts，混合专家模型）">MoE（Mixture of Experts，混合专家模型）</h3>
+<ul>
+<li><strong>定义</strong>：一种模型架构，将大模型参数分成若干&quot;专家&quot;模块，每次处理输入时只激活最相关的少数专家（通常 2~8 个），而非全部参数，在保持高能力的同时大幅降低计算成本。</li>
+<li><strong>解释</strong>：传统模型像开全体大会，MoE 像精准派单：代码问题叫代码专家和逻辑专家，翻译问题叫语言专家。GPT-4、Gemini、Mixtral 等主流模型均采用此架构。</li>
+</ul>
+<h2 id="推理部署">推理部署</h2>
+<h3 id="Operator（算子）">Operator（算子）</h3>
+<ul>
+<li><strong>定义</strong>：深度学习框架中对张量执行基本计算操作的函数单元，如矩阵乘法（MatMul）、卷积（Conv）、激活函数（ReLU）、归一化（LayerNorm）等，是构建神经网络计算图的最小计算单元。</li>
+<li><strong>解释</strong>：一个 Transformer 模型本质上就是数百个算子按特定顺序连接而成的计算图。推理框架的性能很大程度上取决于底层算子的实现效率，因此各大硬件厂商会针对自家芯片深度优化算子库（如 NVIDIA 的 cuDNN、Intel 的 oneDNN）。</li>
+</ul>
+<h3 id="Operator-Fusion（算子融合）">Operator Fusion（算子融合）</h3>
+<ul>
+<li><strong>定义</strong>：将多个相邻算子合并为一个复合算子来减少内存读写和内核启动开销的常见图优化技术。</li>
+<li><strong>解释</strong>：自动算子融合通常基于计算图（DAG，有向无环图）与支配树（Dominator Tree）分析；手动算子融合需要根据加速器手工开发自定义融合算子。</li>
+</ul>
+<h3 id="Quantization（量化）">Quantization（量化）</h3>
+<ul>
+<li><strong>定义</strong>：将模型权重和激活值从 FP16/BF16 高精度压缩为 INT8、INT4 等低精度表示的技术。</li>
+<li><strong>解释</strong>：量化可将显存占用降至原来的 1/2 甚至 1/4，并提升推理速度，代价是轻微精度损失。主流方案有 GPTQ、AWQ、GGUF 的 k-quants 等，按阶段分为训练后量化（PTQ）与量化感知训练（QAT）。</li>
+</ul>
+<h3 id="PTQ（Post-Training-Quantization，训练后量化）">PTQ（Post-Training Quantization，训练后量化）</h3>
+<ul>
+<li><strong>定义</strong>：在模型训练完成后，直接对已有权重进行量化压缩的技术，无需重新训练或微调模型。</li>
+<li><strong>解释</strong>：PTQ 实现简单、成本低，只需少量校准数据即可完成量化，但精度损失相对较大，尤其在 INT4 等极低精度下更为明显。GPTQ、AWQ 等主流方案均属于 PTQ。</li>
+</ul>
+<h3 id="QAT（Quantization-Aware-Training，量化感知训练）">QAT（Quantization-Aware Training，量化感知训练）</h3>
+<ul>
+<li><strong>定义</strong>：在训练过程中模拟量化操作，让模型提前适应低精度表示，从而减少量化带来的精度损失。</li>
+<li><strong>解释</strong>：QAT 在训练时插入伪量化节点，使模型学会在低精度下保持性能，量化后的精度通常优于 PTQ，但需要额外的训练成本和时间。适用于对精度要求较高的场景。</li>
+</ul>
+<h3 id="KV-Cache（键值缓存）">KV Cache（键值缓存）</h3>
+<ul>
+<li><strong>定义</strong>：在自回归生成时缓存历史 Token 的 Key/Value 向量、避免重复计算注意力的高效推理技术。</li>
+<li><strong>解释</strong>：没有 KV Cache，每生成一个 Token 都要重算整个序列的注意力，复杂度无法接受。KV Cache 的显存占用随序列长度和并发数线性增长，是长上下文推理的主要瓶颈，催生了 PagedAttention、GQA 等优化。</li>
+</ul>
+<h3 id="vLLM">vLLM</h3>
+<ul>
+<li><strong>定义</strong>：伯克利开源的高吞吐量大模型推理与服务框架，以 PagedAttention 技术著称，主要目标是大幅度提升大模型在生产环境中的并发吞吐量和显存利用率。</li>
+<li><strong>解释</strong>：PagedAttention 借鉴操作系统虚拟内存的分页思想管理 KV Cache，将显存浪费从 60% 以上降至 4% 以内，配合连续批处理可使吞吐提升数倍。vLLM 支持主流开源模型与 OpenAI 兼容 API，是生产环境部署的事实标准之一。</li>
+</ul>
+<h3 id="Batching（批处理）">Batching（批处理）</h3>
+<ul>
+<li><strong>定义</strong>：将多个推理请求合并为一个批次并行计算、提升 GPU 利用率的技术。</li>
+<li><strong>解释</strong>：静态批处理等待凑满固定批次，存在延迟浪费；连续批处理（Continuous Batching）在 Token 级别动态调度，请求完成即插入新请求，显著提升吞吐。批大小是延迟与吞吐权衡的核心旋钮。</li>
+</ul>
+<h3 id="Latency（延迟）">Latency（延迟）</h3>
+<ul>
+<li><strong>定义</strong>：模型从接收请求到返回结果所需的时间，是推理服务的核心体验指标。</li>
+<li><strong>解释</strong>：生成式场景通常细分为首 Token 延迟（TTFT，受预填充阶段影响）和每个输出 Token 的间隔（TPOT/ITL，受解码速度影响）。降低延迟的手段包括量化、投机解码、算子融合等。</li>
+</ul>
+<h3 id="Throughput（吞吐）">Throughput（吞吐）</h3>
+<ul>
+<li><strong>定义</strong>：推理系统单位时间内处理的 Token 数或请求数，衡量服务的整体产能。</li>
+<li><strong>解释</strong>：提高吞吐主要靠增大批处理规模与提升显存利用率，但会牺牲单请求延迟。衡量成本时常用&quot;每百万 Token 成本&quot;这一与吞吐直接相关的指标。</li>
+</ul>
+<h3 id="GGUF">GGUF</h3>
+<ul>
+<li><strong>定义</strong>：llama.cpp 项目定义的单文件模型格式，专为 CPU 与消费级设备上的量化推理设计。</li>
+<li><strong>解释</strong>：一个 GGUF 文件包含模型权重、分词器与元数据，支持从 Q2 到 Q8 的多种量化等级。它取代了早期的 GGML 格式，配合 Ollama、LM Studio 等工具成为本地运行大模型的主流格式。</li>
+</ul>
+<h3 id="ONNX（Open-Neural-Network-Exchange，开放的神经网络模型交换格式）">ONNX（Open Neural Network Exchange，开放的神经网络模型交换格式）</h3>
+<ul>
+<li><strong>定义</strong>：ONNX 是由微软、Meta等机构共同发起的开源标准格式，专门用于表示深度学习和机器学习模型。它的核心目的是解决不同深度学习框架之间的兼容性问题。</li>
+<li><strong>解释</strong>：PyTorch、TensorFlow 训练的模型可导出为 ONNX，再通过 ONNX Runtime、TensorRT 等引擎在各类硬件上高效推理。它是模型工程化部署的重要中间层，广泛用于跨平台与边缘场景。</li>
+</ul>
+<h3 id="Edge-Deployment（边缘部署）">Edge Deployment（边缘部署）</h3>
+<ul>
+<li><strong>定义</strong>：将模型直接运行在手机、PC、嵌入式设备等终端上而非云端的部署方式。</li>
+<li><strong>解释</strong>：端侧推理带来低延迟、离线可用与数据隐私优势，典型技术栈包括 llama.cpp、GGUF、Core ML 与 ONNX Runtime。小型化手段（蒸馏、量化）是边缘部署的前提。</li>
+</ul>
+<hr>
+<h2 id="参考文档">参考文档</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/ForceInjection/AI-fundamentals">https://github.com/ForceInjection/AI-fundamentals</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.cloud.google.com/docs/ai-ml/generative-ai/glossary">https://docs.cloud.google.com/docs/ai-ml/generative-ai/glossary</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/JingHao-Leon/ai-llm-glossary">https://github.com/JingHao-Leon/ai-llm-glossary</a></li>
+<li><a target="_blank" rel="noopener" href="https://yeasy.gitbook.io/agentic_ai_guide">https://yeasy.gitbook.io/agentic_ai_guide</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/microsoft/AI-System">https://github.com/microsoft/AI-System</a></li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/blog/effective-cpp-reading-note/" rel="prev" title="Effective C++ 阅读笔记">
+                  <i class="fa fa-angle-left"></i> Effective C++ 阅读笔记
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/blog/classification-evaluation/" rel="next" title="机器学习与统计分类中的性能评估">
+                  机器学习与统计分类中的性能评估 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">sitJac</span>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="Back to top">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+<script src="/blog/js/post-toc.js" defer></script>
+<script src="/blog/js/theme-toggle.js" defer></script>
+<script src="/blog/js/code-block.js" defer></script>
+
+</body>
+</html>
